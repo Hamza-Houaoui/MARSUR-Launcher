@@ -52,6 +52,13 @@ class OmegaApp : Application() {
         super.onCreate()
         instance = this
         QuickStepContract.sRecentsDisabled = !recentsEnabled
+        ru.dimon6018.metrolauncher.Application.onSwitchToStandardMode = { ctx ->
+            Utilities.getOmegaPrefs(ctx).launcherMode.onSetValue("standard")
+            val intent = Intent(ctx, OmegaLauncher::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            }
+            ctx.startActivity(intent)
+        }
     }
 
     override fun attachBaseContext(base: Context?) {

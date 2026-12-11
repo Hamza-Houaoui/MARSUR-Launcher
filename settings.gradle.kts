@@ -28,4 +28,8 @@ include(":SystemUIShared")
 include(":CompatLib")
 include(":CompatLibVR")
 include(":CompatLibVS")
+include(":metromode")
+include(":SpannedGridLayoutManager")
+include(":liboverscroll")
+include(":openweathermaphelper")
 rootProject.name = "Smart Launcher"

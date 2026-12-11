@@ -22,6 +22,27 @@ plugins {
 }
 
 allprojects {
+    configurations.all {
+        resolutionStrategy {
+            force(
+                "androidx.core:core:1.9.0",
+                "androidx.core:core-ktx:1.9.0",
+                "androidx.lifecycle:lifecycle-runtime:2.5.1",
+                "androidx.lifecycle:lifecycle-runtime-ktx:2.5.1",
+                "androidx.lifecycle:lifecycle-viewmodel:2.5.1",
+                "androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1",
+                "androidx.lifecycle:lifecycle-viewmodel-compose:2.5.1",
+                "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1",
+                "androidx.lifecycle:lifecycle-livedata:2.5.1",
+                "androidx.lifecycle:lifecycle-livedata-core:2.5.1",
+                "androidx.lifecycle:lifecycle-livedata-core-ktx:2.5.1",
+                "androidx.lifecycle:lifecycle-livedata-ktx:2.5.1",
+                "androidx.lifecycle:lifecycle-common:2.5.1",
+                "androidx.lifecycle:lifecycle-process:2.5.1",
+                "androidx.annotation:annotation-experimental:1.3.0"
+            )
+        }
+    }
     tasks.withType<KotlinCompile> {
         kotlinOptions {
             freeCompilerArgs = freeCompilerArgs + "-opt-in=kotlin.RequiresOptIn"
@@ -208,6 +229,7 @@ android {
 dependencies {
     implementation(project(":iconloaderlib"))
     implementation(project(":searchuilib"))
+    implementation(project(":metromode"))
 
     // TODO clean up the libs
     //UI

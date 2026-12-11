@@ -222,6 +222,10 @@ class OmegaLauncher : QuickstepLauncher(), LifecycleOwner, SavedStateRegistryOwn
         savedStateRegistryController.performRestore(savedInstanceState)
         super.onCreate(savedInstanceState)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+        if (prefs.launcherMode.onGetValue() == "metro") {
+            launchMetroMode()
+            return
+        }
 
         prefs.registerCallback(prefCallback)
         prefs.addOnPreferenceChangeListener(PREFS_STATUSBAR_HIDE, this)
@@ -307,12 +311,25 @@ class OmegaLauncher : QuickstepLauncher(), LifecycleOwner, SavedStateRegistryOwn
     override fun onResume() {
         super.onResume()
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+        if (prefs.launcherMode.onGetValue() == "metro") {
+            launchMetroMode()
+            return
+        }
         if (currentAccent != prefs.themeAccentColor.onGetValue() || currentTheme != themeOverride.getTheme(
                 this
             )
         ) onThemeChanged()
         restartIfPending()
         paused = false
+    }
+
+    private fun launchMetroMode() {
+        startActivity(
+            Intent(this, ru.dimon6018.metrolauncher.Main::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            }
+        )
+        finish()
     }
 
     override fun onPause() {

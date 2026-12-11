@@ -48,6 +48,9 @@
     <string name="summary__general_advanced">Language, back up, setting search</string>
     <string name="summary__general_about">More about Neo Launcher</string>
     <string name="pref_category__interfaces">User Interface</string>
+    <string name="title_launcher_mode">Launcher Mode</string>
+    <string name="launcher_mode_standard">Standard Mode</string>
+    <string name="launcher_mode_metro">Windows Phone (Metro) Mode</string>
     <string name="pref_category__features">Features</string>
     <string name="pref_category__inputs">Gestures and Search</string>
     <string name="pref_category__others">Others</string>

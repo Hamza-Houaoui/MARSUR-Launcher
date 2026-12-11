@@ -17,6 +17,7 @@
  */
 package com.saggitt.omega.compose.screens.preferences
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,6 +27,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -33,9 +38,12 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraphBuilder
 import com.android.launcher3.R
 import com.android.launcher3.Utilities
+import com.saggitt.omega.compose.components.BaseDialog
 import com.saggitt.omega.compose.components.OverflowMenu
 import com.saggitt.omega.compose.components.ViewWithActionBar
 import com.saggitt.omega.compose.components.preferences.PreferenceGroup
+import com.saggitt.omega.compose.components.preferences.StringSelectionPrefDialogUI
+import com.saggitt.omega.preferences.BasePreferences
 import com.saggitt.omega.compose.navigation.BlankScreen
 import com.saggitt.omega.compose.navigation.LocalNavController
 import com.saggitt.omega.compose.navigation.Routes
@@ -70,6 +78,12 @@ fun MainPrefsPage() {
     )
     val navController = LocalNavController.current
     val destination = subRoute(Routes.PREFS_DEV)
+    val openDialog = remember { mutableStateOf(false) }
+    var dialogPref by remember { mutableStateOf<Any?>(null) }
+    val onPrefDialog = { pref: Any ->
+        dialogPref = pref
+        openDialog.value = true
+    }
 
     OmegaAppTheme {
         ViewWithActionBar(
@@ -103,6 +117,13 @@ fun MainPrefsPage() {
             ) {
                 item {
                     PreferenceGroup(
+                        heading = stringResource(id = R.string.title_launcher_mode),
+                        prefs = listOf(prefs.launcherMode),
+                        onPrefDialog = onPrefDialog
+                    )
+                }
+                item {
+                    PreferenceGroup(
                         heading = stringResource(id = R.string.pref_category__interfaces),
                         prefs = uiPrefs
                     )
@@ -119,6 +140,27 @@ fun MainPrefsPage() {
                         prefs = otherPrefs
                     )
                     Spacer(modifier = Modifier.height(8.dp))
+                }
+            }
+
+            if (openDialog.value) {
+                BaseDialog(openDialogCustom = openDialog) {
+                    when (dialogPref) {
+                        is BasePreferences.StringSelectionPref -> StringSelectionPrefDialogUI(
+                            pref = dialogPref as BasePreferences.StringSelectionPref,
+                            openDialogCustom = openDialog
+                        )
+                    }
+                }
+            }
+            val currentMode = prefs.launcherMode.onGetValue()
+            androidx.compose.runtime.LaunchedEffect(openDialog.value, currentMode) {
+                if (!openDialog.value && currentMode == "metro") {
+                    context.startActivity(
+                        Intent(context, ru.dimon6018.metrolauncher.Main::class.java).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                        }
+                    )
                 }
             }
         }

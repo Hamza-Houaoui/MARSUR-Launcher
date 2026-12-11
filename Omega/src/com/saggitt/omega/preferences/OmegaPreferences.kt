@@ -1228,6 +1228,16 @@ class OmegaPreferences(val context: Context) : BasePreferences(context) {
         CustomAdaptiveIconDrawable.sMask = shape?.getMaskPath()
     }
 
+    var launcherMode = StringSelectionPref(
+        key = "pref_launcher_mode",
+        titleId = R.string.title_launcher_mode,
+        defaultValue = "standard",
+        entries = mapOf(
+            "standard" to context.getString(R.string.launcher_mode_standard),
+            "metro" to context.getString(R.string.launcher_mode_metro)
+        )
+    )
+
     var themeIconPackGlobal = StringSelectionPref(
         key = PREFS_ICON_PACK,
         titleId = R.string.title_theme_icon_packs,
